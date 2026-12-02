@@ -1,0 +1,50 @@
+{
+  "status": "refused",
+  "answer": "I don't know based on the provided context.",
+  "citations": [],
+  "evidence": [
+    {
+      "rank": 1,
+      "id": "how-to__cache::rerunning-only-failures-or-failures-first::2",
+      "score": 0.029827662395050816,
+      "source": "how-to__cache.rst",
+      "section": "Rerunning only failures or failures first",
+      "snippet": "# Rerunning only failures or failures first\n\n@pytest.mark.parametrize(\"i\", range(50))\n        def test_num(i):\n            if i in (17, 25):\n    >           pytest.fail(\"bad luck\")\n    E           Fai"
+    },
+    {
+      "rank": 2,
+      "id": "how-to__cache::rerunning-only-failures-or-failures-first::0",
+      "score": 0.029726775956284153,
+      "source": "how-to__cache.rst",
+      "section": "Rerunning only failures or failures first",
+      "snippet": "# Rerunning only failures or failures first\n\nFirst, let's create 50 test invocations of which only 2 fail:\n\n    # content of test_50.py\n    import pytest\n\n    @pytest.mark.parametrize(\"i\", range(50))\n"
+    },
+    {
+      "rank": 3,
+      "id": "how-to__cache::rerunning-only-failures-or-failures-first::3",
+      "score": 0.028531243721117136,
+      "source": "how-to__cache.rst",
+      "section": "Rerunning only failures or failures first",
+      "snippet": "# Rerunning only failures or failures first\n\n================================= FAILURES =================================\n    _______________________________ test_num[17] _____________________________"
+    }
+  ],
+  "diagnostics": {
+    "retriever": "hybrid",
+    "vector_top1_score": 0.734292209148407,
+    "min_score": 0.35,
+    "gate_enabled": false,
+    "gate_applied": false,
+    "raw_citations": [],
+    "out_of_context_citations": [],
+    "hallucinated_citations": [],
+    "review": "invalid_citations",
+    "repair": "citation_retry",
+    "model_calls": 2,
+    "stage_ms": {
+      "retrieving": 292,
+      "generating": 34159,
+      "reviewing": 11735
+    },
+    "elapsed_ms": 46186
+  }
+}

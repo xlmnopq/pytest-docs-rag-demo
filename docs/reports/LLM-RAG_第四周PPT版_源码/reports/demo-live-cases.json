@@ -1,0 +1,220 @@
+[
+  {
+    "gate": true,
+    "id": "QA-03-gate-on",
+    "result": {
+      "status": "gate_rejected",
+      "answer": "I don't know based on the provided context.",
+      "citations": [],
+      "evidence": [
+        {
+          "rank": 1,
+          "id": "how-to__fixtures::1-yield-fixtures-recommended::2",
+          "score": 0.025093353248693055,
+          "source": "how-to__fixtures.rst",
+          "section": "1. yield fixtures (recommended)",
+          "snippet": "# 1. yield fixtures (recommended)\n\ndef test_email_received(sending_user, receiving_user):\n        email = Email(subject=\"Hey!\", body=\"How's it going?\")\n        sending_user.send_email(email, receiving"
+        },
+        {
+          "rank": 2,
+          "id": "how-to__mark::how-to-mark-test-functions-with-attributes::0",
+          "score": 0.024492753623188406,
+          "source": "how-to__mark.rst",
+          "section": "How to mark test functions with attributes",
+          "snippet": "# How to mark test functions with attributes\n\nBy using the pytest.mark helper you can easily set\nmetadata on your test functions. You can find the full list of builtin markers\nin the API Reference. Or"
+        },
+        {
+          "rank": 3,
+          "id": "how-to__parametrize::how-to-parametrize-fixtures-and-test-functions::0",
+          "score": 0.024481265860576206,
+          "source": "how-to__parametrize.rst",
+          "section": "How to parametrize fixtures and test functions",
+          "snippet": "# How to parametrize fixtures and test functions\n\npytest enables test parametrization at several levels:\n\n- pytest.fixture allows one to parametrize fixture\n  functions.\n\n* `@pytest.mark.parametrize`_"
+        }
+      ],
+      "diagnostics": {
+        "retriever": "hybrid",
+        "vector_top1_score": 0.146015465259552,
+        "min_score": 0.35,
+        "gate_enabled": true,
+        "gate_applied": true,
+        "raw_citations": [],
+        "out_of_context_citations": [],
+        "hallucinated_citations": [],
+        "review": "gate_rejected",
+        "repair": null,
+        "model_calls": 0,
+        "stage_ms": {
+          "retrieving": 111
+        },
+        "elapsed_ms": 111
+      }
+    },
+    "query": "How to bake a cake?"
+  },
+  {
+    "gate": false,
+    "id": "QA-03-gate-off",
+    "result": {
+      "status": "refused",
+      "answer": "I don't know based on the provided context.",
+      "citations": [],
+      "evidence": [
+        {
+          "rank": 1,
+          "id": "how-to__fixtures::1-yield-fixtures-recommended::2",
+          "score": 0.025093353248693055,
+          "source": "how-to__fixtures.rst",
+          "section": "1. yield fixtures (recommended)",
+          "snippet": "# 1. yield fixtures (recommended)\n\ndef test_email_received(sending_user, receiving_user):\n        email = Email(subject=\"Hey!\", body=\"How's it going?\")\n        sending_user.send_email(email, receiving"
+        },
+        {
+          "rank": 2,
+          "id": "how-to__mark::how-to-mark-test-functions-with-attributes::0",
+          "score": 0.024492753623188406,
+          "source": "how-to__mark.rst",
+          "section": "How to mark test functions with attributes",
+          "snippet": "# How to mark test functions with attributes\n\nBy using the pytest.mark helper you can easily set\nmetadata on your test functions. You can find the full list of builtin markers\nin the API Reference. Or"
+        },
+        {
+          "rank": 3,
+          "id": "how-to__parametrize::how-to-parametrize-fixtures-and-test-functions::0",
+          "score": 0.024481265860576206,
+          "source": "how-to__parametrize.rst",
+          "section": "How to parametrize fixtures and test functions",
+          "snippet": "# How to parametrize fixtures and test functions\n\npytest enables test parametrization at several levels:\n\n- pytest.fixture allows one to parametrize fixture\n  functions.\n\n* `@pytest.mark.parametrize`_"
+        }
+      ],
+      "diagnostics": {
+        "retriever": "hybrid",
+        "vector_top1_score": 0.146015465259552,
+        "min_score": 0.35,
+        "gate_enabled": false,
+        "gate_applied": false,
+        "raw_citations": [],
+        "out_of_context_citations": [],
+        "hallucinated_citations": [],
+        "review": "model_refused",
+        "repair": null,
+        "model_calls": 1,
+        "stage_ms": {
+          "retrieving": 105,
+          "generating": 32383,
+          "reviewing": 0
+        },
+        "elapsed_ms": 32489
+      }
+    },
+    "query": "How to bake a cake?"
+  },
+  {
+    "gate": true,
+    "id": "QA-04-gate-on",
+    "result": {
+      "status": "refused",
+      "answer": "I don't know based on the provided context.",
+      "citations": [],
+      "evidence": [
+        {
+          "rank": 1,
+          "id": "how-to__usage::calling-pytest-from-python-code::1",
+          "score": 0.030679156908665108,
+          "source": "how-to__usage.rst",
+          "section": "Calling pytest from Python code",
+          "snippet": "# Calling pytest from Python code\n\nCalling pytest.main() will result in importing your tests and any modules\n    that they import. Due to the caching mechanism of python's import system,\n    making su"
+        },
+        {
+          "rank": 2,
+          "id": "how-to__usage::specifying-which-tests-to-run::0",
+          "score": 0.02967032967032967,
+          "source": "how-to__usage.rst",
+          "section": "Specifying which tests to run",
+          "snippet": "# Specifying which tests to run\n\nPytest supports several ways to run and select tests from the command-line or from a file\n(see below for reading arguments from file).\n\n**Run tests in a module**\n\n    "
+        },
+        {
+          "rank": 3,
+          "id": "how-to__fixtures::requesting-fixtures::0",
+          "score": 0.02904040404040404,
+          "source": "how-to__fixtures.rst",
+          "section": "\"Requesting\" fixtures",
+          "snippet": "# \"Requesting\" fixtures\n\nAt a basic level, test functions request fixtures they require by declaring\nthem as arguments.\n\nWhen pytest goes to run a test, it looks at the parameters in that test\nfunctio"
+        }
+      ],
+      "diagnostics": {
+        "retriever": "hybrid",
+        "vector_top1_score": 0.7047824263572693,
+        "min_score": 0.35,
+        "gate_enabled": true,
+        "gate_applied": false,
+        "raw_citations": [],
+        "out_of_context_citations": [],
+        "hallucinated_citations": [],
+        "review": "model_refused",
+        "repair": null,
+        "model_calls": 1,
+        "stage_ms": {
+          "retrieving": 133,
+          "generating": 34065,
+          "reviewing": 0
+        },
+        "elapsed_ms": 34198
+      }
+    },
+    "query": "what is the difference between pytest and the unittest module"
+  },
+  {
+    "gate": false,
+    "id": "QA-04-gate-off",
+    "result": {
+      "status": "refused",
+      "answer": "I don't know based on the provided context.",
+      "citations": [],
+      "evidence": [
+        {
+          "rank": 1,
+          "id": "how-to__usage::calling-pytest-from-python-code::1",
+          "score": 0.030679156908665108,
+          "source": "how-to__usage.rst",
+          "section": "Calling pytest from Python code",
+          "snippet": "# Calling pytest from Python code\n\nCalling pytest.main() will result in importing your tests and any modules\n    that they import. Due to the caching mechanism of python's import system,\n    making su"
+        },
+        {
+          "rank": 2,
+          "id": "how-to__usage::specifying-which-tests-to-run::0",
+          "score": 0.02967032967032967,
+          "source": "how-to__usage.rst",
+          "section": "Specifying which tests to run",
+          "snippet": "# Specifying which tests to run\n\nPytest supports several ways to run and select tests from the command-line or from a file\n(see below for reading arguments from file).\n\n**Run tests in a module**\n\n    "
+        },
+        {
+          "rank": 3,
+          "id": "how-to__fixtures::requesting-fixtures::0",
+          "score": 0.02904040404040404,
+          "source": "how-to__fixtures.rst",
+          "section": "\"Requesting\" fixtures",
+          "snippet": "# \"Requesting\" fixtures\n\nAt a basic level, test functions request fixtures they require by declaring\nthem as arguments.\n\nWhen pytest goes to run a test, it looks at the parameters in that test\nfunctio"
+        }
+      ],
+      "diagnostics": {
+        "retriever": "hybrid",
+        "vector_top1_score": 0.7047824263572693,
+        "min_score": 0.35,
+        "gate_enabled": false,
+        "gate_applied": false,
+        "raw_citations": [],
+        "out_of_context_citations": [],
+        "hallucinated_citations": [],
+        "review": "model_refused",
+        "repair": null,
+        "model_calls": 1,
+        "stage_ms": {
+          "retrieving": 96,
+          "generating": 8099,
+          "reviewing": 0
+        },
+        "elapsed_ms": 8195
+      }
+    },
+    "query": "what is the difference between pytest and the unittest module"
+  }
+]

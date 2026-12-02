@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pytest 文档问答助手</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">开源课程项目 / LLM-RAG</p>
+      <h1>pytest 文档问答助手</h1>
+      <p>在 12 页 pytest 官方文档中查找答案，点击引用即可核对对应原文。</p>
+    </div>
+  </header>
+  <main>
+    <form id="ask-form" class="panel">
+      <label for="query"><strong>你的问题</strong></label>
+      <textarea id="query" rows="3" maxlength="1000" placeholder="例如 Which command lists all available markers in pytest?"></textarea>
+      <div class="examples" aria-label="示例问题">
+        <button type="button" class="chip" data-query="Which command lists all available markers in pytest?">查看可用标记</button>
+        <button type="button" class="chip" data-query="What is the difference between pytest and the unittest module?">同话题库外</button>
+        <button type="button" class="chip" data-query="How to bake a cake?">完全无关问题</button>
+      </div>
+      <details class="options">
+        <summary>检索与门控设置</summary>
+        <div class="settings">
+          <label>检索方式
+            <select id="retriever">
+              <option value="hybrid">混合检索（默认）</option>
+              <option value="vector">向量检索</option>
+              <option value="bm25">BM25 关键词检索</option>
+              <option value="hybrid-rerank">混合检索 + 重排</option>
+            </select>
+          </label>
+          <label>Top-K<input id="top-k" type="number" min="1" max="10" value="3" required></label>
+          <label class="switch"><input id="gate" type="checkbox">启用证据门控</label>
+          <label>门控阈值<input id="threshold" type="number" min="0" max="1" step="0.01" value="0.35" required></label>
+        </div>
+        <p class="hint">向量相似度只用于提前筛查，同话题问题仍需证据审核。</p>
+      </details>
+      <div class="actions">
+        <button id="submit" class="primary" type="submit">查找答案</button>
+        <button id="clear" type="button">清空</button>
+        <span id="status" class="status" role="status" aria-live="polite">等待提问</span>
+      </div>
+      <p id="notice" class="notice" role="alert" hidden></p>
+    </form>
+    <div id="result" class="result" hidden>
+      <section class="panel" aria-labelledby="answer-title">
+        <p id="result-label" class="eyebrow"></p>
+        <h2 id="answer-title">回答</h2>
+        <p id="answer" class="answer"></p>
+        <div id="citations" class="citations"></div>
+      </section>
+      <aside class="panel" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">检索证据</h2>
+        <p class="hint">这里显示候选片段，实际引用以回答中的编号为准。</p>
+        <ol id="evidence" class="evidence"></ol>
+        <details class="diagnostics">
+          <summary>诊断信息</summary>
+          <pre id="diagnostics"></pre>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer>本地索引与模型 · pytest 官方文档语料</footer>
+</body>
+</html>

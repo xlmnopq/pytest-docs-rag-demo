@@ -1,0 +1,27 @@
+{
+  "answer": "pytest --markers [1]",
+  "citation": "[1] how-to__mark::how-to-mark-test-functions-with-attributes::0",
+  "source": "# How to mark test functions with attributes\n\nBy using the pytest.mark helper you can easily set\nmetadata on your test functions. You can find the full list of builtin markers\nin the API Reference. Or you can list all the markers, including\nbuiltin and custom, using the CLI - pytest --markers.\n\nHere are some of the builtin markers:\n\n* usefixtures - use fixtures on a test function or class\n* filterwarnings - filter certain warnings of a test function\n* skip - always skip a test function\n* skipif - skip a test function if a certain condition is met\n* xfail - produce an \"expected failure\" outcome if a certain\n  condition is met\n* parametrize - perform multiple calls\n  to the same test function.\n\nIt's easy to create custom markers or to apply markers\nto whole test classes or modules. Those markers can be used by plugins, and also\nare commonly used to select tests on the command-line with the -m option.\n\nSee mark examples for examples which also serve as documentation.\n\n\n\n    Marks can only be applied to tests, having no effect on\n    fixtures.",
+  "diagnostics": {
+    "retriever": "hybrid",
+    "vector_top1_score": 0.6753103137016296,
+    "min_score": 0.35,
+    "gate_enabled": false,
+    "gate_applied": false,
+    "raw_citations": [
+      "how-to__mark::how-to-mark-test-functions-with-attributes::0"
+    ],
+    "out_of_context_citations": [],
+    "hallucinated_citations": [],
+    "review": "supported",
+    "repair": null,
+    "model_calls": 2,
+    "stage_ms": {
+      "retrieving": 2663,
+      "generating": 53785,
+      "reviewing": 11166
+    },
+    "elapsed_ms": 67615
+  },
+  "firstScreenMs": 2694
+}

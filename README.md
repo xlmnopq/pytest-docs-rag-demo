@@ -110,7 +110,7 @@ uv run pytest --html=reports/local-full-regression.html --self-contained-html
 
 | 内容 | 入口 |
 | --- | --- |
-| 项目分析报告 Word | [前三周分析与第四周 Demo 报告](docs/reports/README.md) |
+| 完整项目分析与汇报材料 | [全部报告、PPT、压缩包及源码提交副本](docs/reports/README.md) |
 | 项目阶段总结 | [结项总结](docs/project-summary.md) |
 | 功能与验收标准 | [需求分析](docs/requirements.md) |
 | 架构、引用和错误处理 | [软件设计](docs/architecture.md) |
