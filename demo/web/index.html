@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f33">
+  <title>pytest 文档问答助手</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">跳到问题输入</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>pytest 文档问答</span></div>
+      <span id="index-status" class="index-status" role="status">正在检查索引</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">LLM-RAG / 开源课程项目</p>
+      <h1 id="page-title">从 pytest 文档里找答案</h1>
+      <p class="lede">提问后，助手会检索官方文档并审核回答依据。点击回答里的编号，即可展开对应原文。</p>
+      <ul class="scope" aria-label="项目范围">
+        <li>12 页官方文档</li>
+        <li>本地 llama3.2</li>
+        <li>引用可追溯</li>
+      </ul>
+    </section>
+    <form id="ask-form" class="panel composer">
+      <div class="section-head">
+        <label for="query">你的问题</label>
+        <span class="shortcut"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd></span>
+      </div>
+      <textarea id="query" rows="3" maxlength="1000" aria-describedby="question-hint" placeholder="例如 Which command lists all available markers in pytest?"></textarea>
+      <p id="question-hint" class="input-hint">写明功能、命令或使用场景，有助于检索到对应章节。</p>
+      <div class="examples">
+        <span class="hint">试一个示例</span>
+        <div role="group" aria-label="示例问题">
+          <button type="button" class="chip" data-query="Which command lists all available markers in pytest?">查看可用标记</button>
+          <button type="button" class="chip" data-query="what is the difference between pytest and the unittest module">同话题库外</button>
+          <button type="button" class="chip" data-query="How to bake a cake?">完全无关问题</button>
+        </div>
+      </div>
+      <details class="options">
+        <summary><span>检索与门控设置</span><span id="settings-summary" class="hint">混合检索 · Top-K 3 · 门控关闭</span></summary>
+        <div class="settings">
+          <label>检索方式
+            <select id="retriever">
+              <option value="hybrid">混合检索（默认）</option>
+              <option value="vector">向量检索</option>
+              <option value="bm25">BM25 关键词检索</option>
+              <option value="hybrid-rerank">混合检索 + 重排</option>
+            </select>
+          </label>
+          <label>候选片段数<input id="top-k" type="number" min="1" max="10" value="3" required></label>
+          <label>门控阈值<input id="threshold" type="number" min="0" max="1" step="0.01" value="0.35" required disabled></label>
+          <label class="switch"><input id="gate" type="checkbox">启用证据门控</label>
+        </div>
+        <p class="hint">向量相似度用于提前筛查。同话题但缺少答案的问题仍由模型和证据审核处理。</p>
+      </details>
+      <div class="actions">
+        <button id="submit" class="primary" type="submit">查找答案 <span aria-hidden="true">→</span></button>
+        <button id="clear" class="quiet" type="button">清空</button>
+        <button id="cancel" class="quiet cancel" type="button" hidden>停止等待</button>
+      </div>
+      <p id="notice" class="notice" role="alert" hidden></p>
+    </form>
+    <section class="progress" aria-label="问答进度" hidden>
+      <div class="progress-head">
+        <span id="status" role="status" aria-live="polite">等待提问</span>
+        <span id="waiting-time" aria-hidden="true"></span>
+      </div>
+      <ol class="stages" aria-label="处理阶段">
+        <li data-stage="retrieving"><span>01</span> 检索</li>
+        <li data-stage="generating"><span>02</span> 生成</li>
+        <li data-stage="reviewing"><span>03</span> 审核</li>
+      </ol>
+    </section>
+    <div id="result" class="result" hidden>
+      <section class="panel answer-panel" aria-labelledby="answer-title">
+        <div class="section-head">
+          <h2 id="answer-title" tabindex="-1">回答</h2>
+          <button id="copy-answer" class="quiet" type="button" hidden>复制回答</button>
+        </div>
+        <p id="result-label" class="result-label"></p>
+        <p id="answer" class="answer"></p>
+        <div id="citations" class="citations"></div>
+        <p id="copy-status" class="hint" role="status" hidden></p>
+      </section>
+      <aside class="panel evidence-panel" aria-labelledby="evidence-title">
+        <div class="section-head">
+          <h2 id="evidence-title">检索证据</h2>
+          <span id="evidence-count" class="count"></span>
+        </div>
+        <p class="hint">候选片段按本次检索排序。回答所用片段标为「已引用」。</p>
+        <ol id="evidence" class="evidence"></ol>
+        <details class="diagnostics">
+          <summary>运行诊断</summary>
+          <dl id="metrics" class="metrics"></dl>
+          <details class="raw-diagnostics">
+            <summary>查看原始记录</summary>
+            <pre id="diagnostics"></pre>
+          </details>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell"><span>LLM-RAG 课程项目</span><span>官方 pytest 文档 · 本地索引与模型</span></footer>
+</body>
+</html>

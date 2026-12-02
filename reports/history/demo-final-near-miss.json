@@ -1,0 +1,60 @@
+{
+  "query": "what is the difference between pytest and the unittest module",
+  "gate": true,
+  "result": {
+    "status": "refused",
+    "answer": "I don't know based on the provided context.",
+    "citations": [],
+    "evidence": [
+      {
+        "rank": 1,
+        "id": "how-to__usage::calling-pytest-from-python-code::1",
+        "score": 0.030679156908665108,
+        "source": "how-to__usage.rst",
+        "section": "Calling pytest from Python code",
+        "snippet": "# Calling pytest from Python code\n\nCalling pytest.main() will result in importing your tests and any modules\n    that they import. Due to the caching mechanism of python's import system,\n    making su"
+      },
+      {
+        "rank": 2,
+        "id": "how-to__usage::specifying-which-tests-to-run::0",
+        "score": 0.02967032967032967,
+        "source": "how-to__usage.rst",
+        "section": "Specifying which tests to run",
+        "snippet": "# Specifying which tests to run\n\nPytest supports several ways to run and select tests from the command-line or from a file\n(see below for reading arguments from file).\n\n**Run tests in a module**\n\n    "
+      },
+      {
+        "rank": 3,
+        "id": "how-to__fixtures::requesting-fixtures::0",
+        "score": 0.02904040404040404,
+        "source": "how-to__fixtures.rst",
+        "section": "\"Requesting\" fixtures",
+        "snippet": "# \"Requesting\" fixtures\n\nAt a basic level, test functions request fixtures they require by declaring\nthem as arguments.\n\nWhen pytest goes to run a test, it looks at the parameters in that test\nfunctio"
+      }
+    ],
+    "diagnostics": {
+      "retriever": "hybrid",
+      "vector_top1_score": 0.7047824263572693,
+      "min_score": 0.35,
+      "gate_enabled": true,
+      "gate_applied": false,
+      "raw_citations": [
+        "how-to__specifying-which-tests-to-run::0"
+      ],
+      "out_of_context_citations": [
+        "how-to__specifying-which-tests-to-run::0"
+      ],
+      "hallucinated_citations": [
+        "how-to__specifying-which-tests-to-run::0"
+      ],
+      "review": "model_refused",
+      "repair": "citation_retry",
+      "model_calls": 2,
+      "stage_ms": {
+        "retrieving": 1404,
+        "generating": 24426,
+        "reviewing": 3066
+      },
+      "elapsed_ms": 28896
+    }
+  }
+}
